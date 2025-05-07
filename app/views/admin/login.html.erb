@@ -1,0 +1,33 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <% if flash[:notice] %>
+          <div class="alert alert-info text-center">
+            <%= flash[:notice] %>
+          </div>
+        <% end %>
+
+        <h2 class="text-center mb-4">Admin Login</h2>
+
+        <%= form_with url: "/admin/login", method: :post, html: { class: "needs-validation", novalidate: true } do |form| %>
+
+          <div class="mb-3">
+            <%= form.label :username, "Username", class: "form-label" %>
+            <%= form.text_field :username, class: "form-control", required: true %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :password, "Password", class: "form-label" %>
+            <%= form.password_field :password, class: "form-control", required: true %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.submit "Login", class: "btn btn-primary w-100" %>
+          </div>
+
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

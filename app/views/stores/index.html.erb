@@ -1,0 +1,29 @@
+<p class="alert alert-success"><%= notice %></p>
+
+<% content_for :title, "Stores" %>
+
+<div class="container mt-4">
+  <h1 class="mb-4">Stores</h1>
+
+  <div id="stores" class="row">
+    <% @stores.each_with_index do |store, index| %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <%= render store %>
+            <p>
+              <%= link_to "Show this store", store, class: "btn btn-primary mt-2" %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <%# Close and reopen the row every 3 items (if needed) — optional for tighter control %>
+      <% if (index + 1) % 3 == 0 %>
+        <div class="w-100"></div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= link_to "New store", new_store_path, class: "btn btn-success" %>
+</div>

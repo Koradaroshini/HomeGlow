@@ -1,0 +1,57 @@
+<div class="container mt-5">
+  <% if flash[:notice] %>
+    <div class="alert alert-info text-center">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <div class="card shadow-lg border-0">
+    <div class="card-header bg-primary text-white text-center">
+      <h3 class="mb-0">Checkout</h3>
+    </div>
+
+    <div class="card-body bg-light">
+      <h4 class="mb-4 text-success text-center">
+        Total Amount to be Paid: <%= number_to_currency(session[:amount]) %>
+      </h4>
+
+      <%= form_with url: "/gallery/checkout", method: :post, html: { class: "needs-validation", novalidate: true } do |form| %>
+        <div class="mb-3">
+          <%= form.label :first_name, class: "form-label fw-semibold" %>
+          <%= form.text_field :first_name, class: "form-control", required: true, placeholder: "Enter First Name" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :last_name, class: "form-label fw-semibold" %>
+          <%= form.text_field :last_name, class: "form-control", required: true, placeholder: "Enter Last Name" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :credit_card_no, "Credit Card Number", class: "form-label fw-semibold" %>
+          <%= form.text_field :credit_card_no, class: "form-control", required: true, placeholder: "1234 5678 9012 3456" %>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Date of Expiry</label>
+          <div class="row g-2">
+            <div class="col">
+              <%= select_month(Date.today, field_name: 'month', prefix: 'check', class: "form-select") %>
+            </div>
+            <div class="col">
+              <%= select_year(Date.today, start_year: Date.today.year, end_year: 2044, field_name: 'year', prefix: 'check', class: "form-select") %>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <%= form.label :verification_number, "Verification Number", class: "form-label fw-semibold" %>
+          <%= form.text_field :verification_number, class: "form-control", required: true, placeholder: "e.g., 123" %>
+        </div>
+
+        <div class="text-center">
+          <%= form.submit "Pay Now", class: "btn btn-success px-5 py-2 fs-5" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

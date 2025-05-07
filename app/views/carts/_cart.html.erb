@@ -1,0 +1,46 @@
+<% unless cart.line_items.empty? %>
+  <div class="container my-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">🛒 Your Cart</h4>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Item</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <%= render(cart.line_items) %>
+              <tr class="table-info">
+                <td colspan="2" class="text-end fw-bold">Total</td>
+                <td class="fw-bold text-success"><%= number_to_currency(cart.total_price) %></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-footer d-flex justify-content-between flex-wrap gap-2">
+        <% session[:amount] = cart.total_price %>
+
+        <%= button_to ' Empty Cart', cart, method: :delete, data: { confirm: 'Are you sure?' }, class: "btn btn-danger" %>
+
+        <div class="d-flex gap-2">
+          <%= link_to " Continue Shopping", { controller: "gallery", action: "index" }, class: "btn btn-secondary" %>
+
+          <% if user_signed_in? %>
+            <%= link_to " Checkout", gallery_checkout_path, class: "btn btn-success" %> 
+          <% else %>
+            <%= link_to " Checkout", new_user_session_path, class: "btn btn-primary" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
